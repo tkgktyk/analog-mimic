@@ -85,7 +85,7 @@ Where to go next:
 * **Signals:** 200 kHz sampling, 12-bit ADC and DAC, ratiometric to VCC; the input and the output range is about 0.1 V to VCC − 0.1 V.
 * **On-Chip Integration:** Seamless integration of internal operational amplifier-based input/output buffers, anti-aliasing filters (AAF), and anti-imaging filters (AIF) mapped directly alongside the high-speed processing core.
 
-![Mimic01 Board](hardware/assembly/mimic01_20260522/mimic01.svg)
+![Mimic01 Board](hardware/assembly/mimic01_20261029/mimic01.svg)
 
 ```mermaid
 graph LR

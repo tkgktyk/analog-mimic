@@ -68,7 +68,7 @@ Analog Mimic は、信号を本物のままにして、「動きを確かめる�
 - **信号**:サンプリング 200 kHz、ADC と DAC は 12 ビットで、VCC に比例します。入力と出力の範囲は、およそ 0.1 V〜VCC − 0.1 V です。
 - **中身**:入力と出力のオペアンプのバッファ、折り返しを防ぐフィルタ(AAF)、出力の階段をならすフィルタ(AIF)を、処理をするマイコンのまわりに組みこんでいます。
 
-![Mimic01 の基板](hardware/assembly/mimic01_20260522/mimic01.svg)
+![Mimic01 の基板](hardware/assembly/mimic01_20261029/mimic01.svg)
 
 ```mermaid
 graph LR
