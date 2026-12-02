@@ -64,8 +64,6 @@ One module emulates one of the following circuits at a time; the input and the o
 
 Common settings for every mode: the reference voltage (Vref, the signal ground), an output offset, output inversion, and decimation (a lower processing rate for slow signals). Several modules can be chained, each emulating one block.
 
-![Demo: Mimic01](hardware/assembly/mimic01_20260522/demo.png)
-
 ## Getting Started
 
 What you need:

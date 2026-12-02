@@ -23,7 +23,7 @@ LEGEND = [
 # Left header (上から順)
 LEFT_HEADER = [
     [("AIN", "analog")],
-    [("VCC", "pwr")],
+    [("V", "pwr")],
     [("GND", "gnd")],
 ]
 
@@ -43,7 +43,7 @@ LOWER_HEADER = [
     [("GND", "gnd")],
     [("SWCLK", "comms")],
     [("SWDIO", "comms")],
-    [("VCC", "pwr")],
+    [("V", "pwr")],
 ]
 
 # 1. キャンバス全体を大きくして余白を調整 (幅800, 全体高さ800, 画像エリア高さ550)
