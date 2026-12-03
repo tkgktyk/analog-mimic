@@ -148,6 +148,14 @@ The module is an I²C target at address 0x40 - 0x43 (7-bit), selected by two sol
 
 The host writes the global registers, the mode ID and the payload; the firmware applies them as one update. During the update the output keeps its previous value. The output is disconnected (open) briefly only when the output route changes between the analog route (DAC) and the digital route (GPIO, comparator mode). Changing the mode resets the state of the mode; changing only the parameters of the current mode keeps its state.
 
+Every I²C write transaction that changes a register 0x10 - 0x3F is one update (a transaction that only sets the register address for a read is not). The main loop applies it:
+
+1. Stop the sampling engine: the ADC trigger (`EXTTRIG`) off, the ADC DMA requests off, the DMA channel and its interrupt off. Samples are not processed (the input is not seen) until step 3 ends; the output keeps its last value.
+2. Read the registers and apply them (`MimicDSP_UpdateParameters()`).
+3. Restart (`Mimic_HW_StartEngine()`): arm the DMA channel, turn the ADC trigger on, and **discard two conversions** before the DMA requests are enabled. Turning the trigger on also starts one conversion at once, out of step with TIM2 (about 235 cycles later on the module); the next one is a regular conversion on TIM2. After both are discarded, the next conversion (a regular one) starts the first sample with the new configuration, and every sample has its whole period.
+
+Measured on MIMIC01 (fw-20261203): the two discarded conversions take about 450 cycles (6 µs) and the first sample comes about 5 µs later, so the first output of the new configuration comes **about 11 µs (two to three samples)** after the restart begins, in addition to the time of step 2. Firmware before fw-20261203 enabled the trigger last without discarding: the extra conversion put the samples about one period behind, the first four or five samples ran back to back while they caught up, one sample was lost (ADC overrun), and `DEADLINE_MISS` was set after every configuration write in the heavier modes (biquad, true RMS and others; the output was otherwise correct).
+
 ---
 
 ## 5. Modes

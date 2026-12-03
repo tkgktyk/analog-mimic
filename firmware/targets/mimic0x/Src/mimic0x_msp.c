@@ -317,6 +317,25 @@ void Mimic_HW_SetOutputRoute(MimicOutputRoute_t route)
     }
 }
 
+/* Turns the ADC trigger on and discards two conversions: setting EXTTRIG also starts one
+ * conversion at once, out of step with TIM2, and the next one is a regular conversion on
+ * TIM2. The next conversion is then one full sample period away, so the first sample of
+ * the restarted engine has its whole period (without this, the samples after a restart
+ * ran behind and missed their deadline in the heavier modes). Each wait gives up after
+ * about 3 sample periods. */
+static void SyncToNextConversion(void)
+{
+    (void)ADC1->DR;
+    CLEAR_BIT(ADC1->SR, ADC_SR_OVER | ADC_SR_EOC);
+    SET_BIT(ADC1->CR2, ADC_CR2_EXTTRIG);   // Also starts one conversion at once (not on TIM2)
+    for (uint32_t k = 0; k < 2; k++) {
+        uint32_t t = 0;
+        while (t < 400 && !(ADC1->SR & ADC_SR_EOC)) t++;
+        (void)ADC1->DR;
+        CLEAR_BIT(ADC1->SR, ADC_SR_OVER | ADC_SR_EOC);
+    }
+}
+
 void Mimic_HW_StartEngine(MimicOutputRoute_t route, volatile uint32_t *slot_addr)
 {
     static MimicOutputRoute_t last_route = MIMIC_OUT_OPEN;
@@ -351,23 +370,22 @@ void Mimic_HW_StartEngine(MimicOutputRoute_t route, volatile uint32_t *slot_addr
     HAL_NVIC_ClearPendingIRQ(DMA1_Channel1_IRQn);
     HAL_NVIC_EnableIRQ(DMA1_Channel1_IRQn);
 
-    /* 4. Enable DMA requests and clear any stale EOC/OVER flags. */
+    /* 4. Start in step with TIM2, then enable DMA requests (the first one comes one full
+     *    sample period later). */
+    SyncToNextConversion();
     SET_BIT(ADC1->CR2, ADC_CR2_DMA);
-    (void)ADC1->DR;
-    CLEAR_BIT(ADC1->SR, ADC_SR_OVER | ADC_SR_EOC);
-    SET_BIT(ADC1->CR2, ADC_CR2_EXTTRIG);
 #else
-    (void)ADC1->DR;
-    CLEAR_BIT(ADC1->SR, ADC_SR_OVER | ADC_SR_EOC);
+    SyncToNextConversion();
     HAL_NVIC_ClearPendingIRQ(ADC_COMP_IRQn);
     HAL_NVIC_EnableIRQ(ADC_COMP_IRQn);
-    SET_BIT(ADC1->CR2, ADC_CR2_EXTTRIG);
 #endif
 }
 
 void Mimic_HW_StopEngine(void)
 {
     // 1. Stop new ADC conversion triggers immediately so ADC_DR won't overrun
+    //    (turning the trigger on again also starts one conversion at once, out of step
+    //    with TIM2: StartEngine() discards it, see SyncToNextConversion())
     CLEAR_BIT(ADC1->CR2, ADC_CR2_EXTTRIG);
 
 #ifdef MIMIC_ENGINE_DMA
