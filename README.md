@@ -33,12 +33,12 @@ Analog Mimic は、信号を本物のままにして、「動きを確かめる�
 
 ## できること
 
-1 台のモジュールが、次の回路のどれか 1 つになります。入力と出力は本物のアナログの電圧です(サンプリング 200 kHz、ADC と DAC は 12 ビット)。設定は、Arduino のライブラリから、V、Hz、µs などの物理の単位で行います。それぞれの回路を実機で確かめる講義があります(右の列)。
+1 台のモジュールが、次のような回路のどれか 1 つになります。ゲイン、周波数、Q、しきい値、時定数などの定数は、範囲の中で自由に決められます。入力と出力は本物のアナログの電圧です(サンプリング 200 kHz、ADC と DAC は 12 ビット)。設定は、Arduino のライブラリから、V、Hz、µs などの物理の単位で行います。それぞれの回路を実機で確かめる講義があります(右の列)。
 
 | 種類 | 回路 | 講義 |
 |---|---|---|
 | 増幅 | ボルテージフォロワ(素通し)、反転増幅・非反転増幅(ゲインを設定できる) | [0](https://github.com/tkgktyk/analog-mimic-examples/tree/main/lectures/00_intro)、[1](https://github.com/tkgktyk/analog-mimic-examples/tree/main/lectures/01_amplifier) |
-| フィルタ | 1 次の LPF / HPF / APF、2 次の LPF / HPF(ベッセル、バターワース、チェビシェフ)、BPF、ノッチ、APF | [2](https://github.com/tkgktyk/analog-mimic-examples/tree/main/lectures/02_filter1st)、[3](https://github.com/tkgktyk/analog-mimic-examples/tree/main/lectures/03_filter2nd) |
+| フィルタ | 1 次の LPF / HPF / APF、2 次の LPF / HPF / BPF / ノッチ / APF(Q は 0.1〜10 で自由に設定。ベッセル、バターワース、チェビシェフなどの特性も) | [2](https://github.com/tkgktyk/analog-mimic-examples/tree/main/lectures/02_filter1st)、[3](https://github.com/tkgktyk/analog-mimic-examples/tree/main/lectures/03_filter2nd) |
 | 時間の処理 | 積分器、微分器、サンプル&ホールド、トラック&ホールド、スルーレート制限、遅延 | [4](https://github.com/tkgktyk/analog-mimic-examples/tree/main/lectures/04_time) |
 | 非線形 | シュミットトリガとウィンドウ比較器(デジタル出力)、ハード / ソフトクリッパ、不感帯、半波 / 全波整流、エンベロープ検出、ピークホールド | [5](https://github.com/tkgktyk/analog-mimic-examples/tree/main/lectures/05_nonlinear) |
 | 信号源と変調 | 定電圧、発振器(正弦波、三角波、方形波、のこぎり波)、VCO、白色 / ピンク雑音、AM / リング変調、PWM 変調、V/F 変換 | [6](https://github.com/tkgktyk/analog-mimic-examples/tree/main/lectures/06_source) |

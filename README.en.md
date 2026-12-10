@@ -51,12 +51,12 @@ prototyping and have not yet worked with analog signal chains.
 
 ## What It Can Do
 
-One module emulates one of the following circuits at a time; the input and the output are real analog voltages (200 kHz sampling, 12-bit ADC and DAC). Settings are given in physical units (V, Hz, µs) through the Arduino library. The lectures show each circuit on real hardware.
+One module emulates one circuit at a time, such as those below. Constants such as the gain, frequency, Q, thresholds and time constants can be set freely within their ranges. The input and the output are real analog voltages (200 kHz sampling, 12-bit ADC and DAC). Settings are given in physical units (V, Hz, µs) through the Arduino library. The lectures show each circuit on real hardware.
 
 | Family | Circuits | Lectures |
 |---|---|---|
 | Amplifiers | Voltage follower (bypass), inverting / non-inverting amplifier (programmable gain) | [0](https://github.com/tkgktyk/analog-mimic-examples/tree/main/lectures/00_intro), [1](https://github.com/tkgktyk/analog-mimic-examples/tree/main/lectures/01_amplifier) |
-| Filters | 1st-order LPF / HPF / APF; 2nd-order LPF / HPF (Bessel, Butterworth, Chebyshev), BPF, notch, APF | [2](https://github.com/tkgktyk/analog-mimic-examples/tree/main/lectures/02_filter1st), [3](https://github.com/tkgktyk/analog-mimic-examples/tree/main/lectures/03_filter2nd) |
+| Filters | 1st-order LPF / HPF / APF; 2nd-order LPF / HPF / BPF / notch / APF (Q freely set from 0.1 to 10: Bessel, Butterworth, Chebyshev and others) | [2](https://github.com/tkgktyk/analog-mimic-examples/tree/main/lectures/02_filter1st), [3](https://github.com/tkgktyk/analog-mimic-examples/tree/main/lectures/03_filter2nd) |
 | Time | Integrator, differentiator, sample & hold, track & hold, slew rate limiter, delay line | [4](https://github.com/tkgktyk/analog-mimic-examples/tree/main/lectures/04_time) |
 | Nonlinear | Schmitt trigger and window comparator (digital output), hard / soft clipper, dead zone, half / full-wave rectifier, envelope follower, peak hold | [5](https://github.com/tkgktyk/analog-mimic-examples/tree/main/lectures/05_nonlinear) |
 | Sources and modulators | Constant voltage, oscillator (sine, triangle, square, sawtooth), VCO, white / pink noise, AM / ring modulator, PWM modulator, V/F converter | [6](https://github.com/tkgktyk/analog-mimic-examples/tree/main/lectures/06_source) |
