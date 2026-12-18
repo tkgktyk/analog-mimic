@@ -19,7 +19,9 @@ Analog Mimic は、プログラムで中身を入れかえられるアナログ�
 - **すぐに切りかわる**:I²C の命令 1 つで、回路の種類も定数も、動かしたまま変えられます。
 - **そのままつなげる**:ブレッドボードやいつもの試作の回路に、部品の 1 つとして組みこめます。
 
-![Analog Mimic のコンセプト](hardware/assembly/mimic01_20260522/mimic_concept.svg)
+[![Analog Mimic のコンセプト(クリックで紹介動画)](docs/images/mimic_concept_play.svg)](https://youtube.com/shorts/RLOtyyoCFZA)
+
+画像をクリックすると、1 枚の基板がいろいろな回路に切りかわる様子を、ショート動画(54 秒)で見られます。
 
 ## なぜ作ったか
 

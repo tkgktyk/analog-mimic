@@ -20,7 +20,9 @@ Analog Mimic is a drop-in, programmable analog front-end (AFE) module powered by
 * **Instant Reconfiguration:** Fully reconfigurable on the fly with a single I²C command.
 * **Drop-in Ready:** Designed to be easily integrated into your existing hardware prototyping workflow.
 
-![Analog Mimic concept](hardware/assembly/mimic01_20260522/mimic_concept.svg)
+[![Analog Mimic concept (click to watch the intro video)](docs/images/mimic_concept_play.svg)](https://youtube.com/shorts/RLOtyyoCFZA)
+
+Click the image to watch a 54-second Short of one board switching between many circuits.
 
 ## Why This Exists
 
