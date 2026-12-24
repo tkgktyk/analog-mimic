@@ -26,30 +26,20 @@ Click the image to watch a 54-second Short of one board switching between many c
 
 ## Why This Exists
 
-Learning analog circuits requires three separate competencies: designing a
-circuit, building it, and evaluating how it behaves. These are serial — a
-learner must succeed at all three before observing any behaviour at all.
-Failures at the build stage are frequently unrelated to understanding:
-a cold solder joint, a misread colour code, stray capacitance on a
-breadboard. The learner receives no feedback about the circuit, only about
-their assembly technique.
+Analog circuits are easy to get stuck on at the build stage: from gathering
+the parts to a cold solder joint or a wiring mistake, you stop at points that
+have nothing to do with the circuit itself. Simulators skip the build, but you
+cannot measure a real signal.
 
-Circuit simulators remove this barrier, but replace physical signals with
-screen output. The learner never connects a probe, never sees noise, never
-observes what happens when a real source drives a real load.
+Analog Mimic skips the build and keeps the signals real, so you can focus on
+**analog signal processing and how to measure it**.
 
-Analog Mimic decouples evaluation from design and construction while keeping
-the signals physical. A learner connects a probe to a real output, observes a
-real waveform on a real oscilloscope, and drives real downstream circuitry —
-without first designing or building the emulated circuit. Changing the
-emulated topology or its parameters is an I²C write from a host
-microcontroller, so a single board covers filters, comparators, rectifiers,
-and non-linear blocks. Comparing a Sallen-Key response against a Schmitt
-trigger becomes a parameter change rather than a rewiring exercise.
-
-Because reconfiguration is driven from the digital side, the module also
-provides an entry path for learners who arrived through Arduino-style digital
-prototyping and have not yet worked with analog signal chains.
+| Use | What it does |
+|---|---|
+| Learn to measure | Probe real outputs and see real waveforms without building the circuit: where to probe, how to ground, how to tell noise from the circuit's behavior ([lectures](https://github.com/tkgktyk/analog-mimic-examples/tree/main/lectures), chapters 0–8, in Japanese). Also a way in for people who start from Arduino |
+| Try signal processing | Keep the wiring and change gain, cutoff frequency or time constants by command, to see how the behavior changes |
+| Prototyping | Chain several modules to mimic a whole circuit, then replace each stage with a real analog circuit once its values are settled |
+| Signal source | One module makes a handy oscillator, noise source or constant voltage |
 
 ## What It Can Do
 
