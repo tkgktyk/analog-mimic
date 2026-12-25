@@ -72,10 +72,15 @@ Where to go next:
 ## Hardware
 * **Form Factor:** Pmod-style 6-pin connector with a compact footprint (35.56 mm × 20 mm). SCL, SDA, GND and VCC follow the Pmod Type 6 (I²C) pinout; pins 1 and 2 carry GND and AOUT instead of the optional INT and RESET signals.
 * **Analog Input Header:** 3 pins (AIN, V, GND). V is a supply output for a sensor (VCC after the reverse-polarity protection); do not supply the module from it.
-* **Signals:** 200 kHz sampling, 12-bit ADC and DAC, ratiometric to VCC; the input and the output range is about 0.1 V to VCC − 0.1 V.
-* **On-Chip Integration:** Seamless integration of internal operational amplifier-based input/output buffers, anti-aliasing filters (AAF), and anti-imaging filters (AIF) mapped directly alongside the high-speed processing core.
 
 ![Mimic01 Board](hardware/assembly/mimic01_20261029/mimic01.svg)
+
+* **Stand it up:** the pin headers are right-angled, so the module stands upright when you plug the 6-pin side into a breadboard. The 3-pin analog input header then points up; connect it with jumper wires. It takes little space, so you can line up several modules side by side.
+
+![Three Mimic01 modules standing on a breadboard](docs/images/mimic_standing.jpg)
+
+* **Signals:** 200 kHz sampling, 12-bit ADC and DAC, ratiometric to VCC; the input and the output range is about 0.1 V to VCC − 0.1 V.
+* **On-Chip Integration:** Seamless integration of internal operational amplifier-based input/output buffers, anti-aliasing filters (AAF), and anti-imaging filters (AIF) mapped directly alongside the high-speed processing core.
 
 ```mermaid
 graph LR
