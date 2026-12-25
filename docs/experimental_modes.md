@@ -13,4 +13,4 @@ Every mode (0x00 - 0x13) was released with the library 0.3.0; new modes will sta
 | 0 | Off: PA2 not driven (analog, Hi-Z), as after reset |
 | 1 | Sample clock: a 100 kHz square wave that toggles at every sample (TIM2 update resets TIM1; TIM1 clocks TIM15, which divides it by 2) |
 
-Other values are off. The timers run in hardware, so the sample clock adds no load to the ISR. It is the reference for the output timing: with an oscillator square wave at $f_s/2$ (analog route) or a V/F converter at $f_s/2$ (digital route), the output also changes at every sample. The output timing build (`make dac`) keeps the sample clock on.
+Other values are off. The timers run in hardware, so the sample clock adds no load to the ISR. It is the reference for the output timing: with an oscillator square wave at `make dac` (analog route) or a V/F converter at $f_s/2$ (digital route), the output also changes at every sample. The output timing build ($f_s/2$) keeps the sample clock on.
