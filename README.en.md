@@ -2,8 +2,8 @@
 
 [日本語](README.md)
 
-<a href="hardware/assembly/mimic01_20260522/mimic01_photo.jpg">
-  <img src="hardware/assembly/mimic01_20260522/mimic01_photo.jpg" alt="Analog Mimic 01" width="400">
+<a href="hardware/assembly/mimic01_20261029/mimic01_photo.jpg">
+  <img src="hardware/assembly/mimic01_20261029/mimic01_photo.jpg" alt="Analog Mimic 01" width="400">
 </a>
 
 <a href="https://certification.oshwa.org/jp000025.html">
